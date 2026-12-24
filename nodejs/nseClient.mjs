@@ -1,8 +1,3 @@
-/**
- * Zero-dependency NSE India Option Chain client for Node.js 22+.
- * Uses built-in fetch + cookie tracking against NSE's v3 API.
- */
-
 import dns from "node:dns";
 if (typeof dns.setDefaultResultOrder === "function") {
   dns.setDefaultResultOrder("ipv4first");

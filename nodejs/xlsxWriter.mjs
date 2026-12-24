@@ -13,8 +13,10 @@ export const COLUMNS = [
   { key: "ce_chng_oi", title: "CHNG IN OI", kind: "int" },
   { key: "ce_vol", title: "VOLUME", kind: "int" },
   { key: "ce_iv", title: "IV", kind: "dec" },
+  { key: "ce_ltp", title: "LTP", kind: "dec" },
   { key: "strike", title: "STRIKE", kind: "strike" },
   { key: "diff_oi", title: "DIFF OF OI", kind: "int" },
+  { key: "pe_ltp", title: "LTP", kind: "dec" },
   { key: "pe_iv", title: "IV", kind: "dec" },
   { key: "pe_vol", title: "VOLUME", kind: "int" },
   { key: "pe_chng_oi", title: "CHNG IN OI", kind: "int" },
@@ -23,9 +25,9 @@ export const COLUMNS = [
 ];
 
 const COL_WIDTHS = [
-  9, 10, 13, 12, 8,
+  9, 10, 13, 12, 8, 10,
   13, 14,
-  8, 12, 13, 10, 9,
+  10, 8, 12, 13, 10, 9,
 ];
 
 const CRC_TABLE = (() => {

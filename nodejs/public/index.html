@@ -140,6 +140,395 @@
         border-color: #c62828;
       }
 
+      /* Multi-Index Health Bar */
+      .multi-index-bar {
+        display: flex;
+        gap: 0.65rem;
+        padding: 0.65rem 1.25rem 0.25rem;
+        overflow-x: auto;
+        scrollbar-width: thin;
+      }
+
+      .multi-index-card {
+        flex: 1;
+        min-width: 175px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .multi-index-card:hover {
+        border-color: #2f5597;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      .multi-index-card.active {
+        border-color: #2962ff;
+        background: #f0f5ff;
+        box-shadow: 0 0 0 2px rgba(41, 98, 255, 0.2);
+      }
+
+      .index-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .index-card-body {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-top: 0.1rem;
+      }
+
+      .index-spot {
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+      }
+
+      .index-dir-tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+      }
+
+      .index-dir-tag.up {
+        background: #dcfce7;
+        color: #15803d;
+      }
+
+      .index-dir-tag.down {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+
+      .index-dir-tag.neutral {
+        background: #f1f5f9;
+        color: #475569;
+      }
+
+      .index-meta {
+        font-size: 0.68rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* Institutional Market Trend & Signal Flow Banner */
+      .market-flow-card {
+        margin: 0.4rem 1.25rem 0.5rem;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #f8fafc;
+        border-radius: 10px;
+        padding: 0.9rem 1.25rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        border: 1px solid #334155;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .market-flow-card[hidden] {
+        display: none;
+      }
+
+      .flow-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 0.65rem;
+      }
+
+      .flow-title-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .flow-sym-badge {
+        font-size: 0.85rem;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+        letter-spacing: 0.03em;
+        color: #e2e8f0;
+      }
+
+      .flow-trend-pill {
+        font-size: 0.88rem;
+        font-weight: 800;
+        padding: 0.32rem 0.85rem;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        letter-spacing: 0.02em;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        transition: all 0.3s ease;
+      }
+
+      .flow-trend-pill.strong-bullish {
+        background: #10b981;
+        color: #ffffff;
+      }
+
+      .flow-trend-pill.bullish {
+        background: #059669;
+        color: #ffffff;
+      }
+
+      .flow-trend-pill.strong-bearish {
+        background: #ef4444;
+        color: #ffffff;
+      }
+
+      .flow-trend-pill.bearish {
+        background: #dc2626;
+        color: #ffffff;
+      }
+
+      .flow-trend-pill.neutral {
+        background: #475569;
+        color: #f8fafc;
+      }
+
+      .flow-meter-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 230px;
+      }
+
+      .flow-meter-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        color: #94a3b8;
+        font-weight: 700;
+      }
+
+      .flow-meter-track {
+        height: 8px;
+        background: #334155;
+        border-radius: 999px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .flow-meter-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
+        border-radius: 999px;
+        width: 100%;
+        opacity: 0.85;
+      }
+
+      .flow-meter-pointer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: #ffffff;
+        border-radius: 2px;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+        transition: left 0.4s ease-out;
+      }
+
+      .flow-advice-banner {
+        background: rgba(255, 255, 255, 0.06);
+        border-left: 4px solid #38bdf8;
+        border-radius: 0 6px 6px 0;
+        padding: 0.55rem 0.85rem;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: #e2e8f0;
+      }
+
+      .flow-advice-banner strong {
+        color: #38bdf8;
+      }
+
+      .flow-pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.65rem;
+      }
+
+      .flow-pillar-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        padding: 0.55rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .flow-pillar-title {
+        font-size: 0.68rem;
+        color: #94a3b8;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+
+      .flow-pillar-val {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: #f1f5f9;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .flow-pillar-verdict {
+        font-size: 0.74rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .flow-pillar-verdict.bullish {
+        color: #34d399;
+      }
+
+      .flow-pillar-verdict.bearish {
+        color: #f87171;
+      }
+
+      .flow-pillar-verdict.neutral {
+        color: #cbd5e1;
+      }
+
+      .flow-pillar-desc {
+        font-size: 0.68rem;
+        color: #64748b;
+        line-height: 1.3;
+      }
+
+      /* Institutional Trap & Breakout Banner */
+      .flow-trap-banner {
+        border-radius: 6px;
+        padding: 0.6rem 0.85rem;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        transition: all 0.3s ease;
+      }
+
+      .flow-trap-banner.short-covering {
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid #10b981;
+        color: #6ee7b7;
+      }
+
+      .flow-trap-banner.long-unwinding {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid #ef4444;
+        color: #fca5a5;
+      }
+
+      .flow-trap-banner.bull-trap {
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid #f59e0b;
+        color: #fde68a;
+      }
+
+      .flow-trap-banner.bear-trap {
+        background: rgba(56, 189, 248, 0.15);
+        border: 1px solid #38bdf8;
+        color: #bae6fd;
+      }
+
+      .flow-trap-banner.normal {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        color: #94a3b8;
+      }
+
+      /* Straddle Expected Range Visual Gauge */
+      .flow-straddle-band-container {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 6px;
+        padding: 0.6rem 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .straddle-labels {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.72rem;
+        color: #94a3b8;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .straddle-labels strong {
+        color: #f8fafc;
+      }
+
+      .straddle-track {
+        height: 8px;
+        background: #1e293b;
+        border-radius: 999px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #334155;
+      }
+
+      .straddle-fill {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, #10b981 0%, #38bdf8 25%, #38bdf8 75%, #ef4444 100%);
+        border-radius: 999px;
+        opacity: 0.75;
+      }
+
+      .straddle-pointer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: #ffffff;
+        border-radius: 2px;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+        transition: left 0.4s ease-out;
+      }
+
+      .straddle-caption {
+        font-size: 0.68rem;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
+      }
+
       .summary-bar {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -758,6 +1147,9 @@
         <label>
           Rows
           <select id="strikesSelect">
+            <option value="1">1 + 1 (2 rows)</option>
+            <option value="2">2 + 2 (4 rows)</option>
+            <option value="3">3 + 3 (6 rows)</option>
             <option value="5" selected>5 + 5 (10 rows)</option>
             <option value="10">10 + 10 (20 rows)</option>
             <option value="15">15 + 15 (30 rows)</option>
@@ -766,11 +1158,175 @@
         </label>
         <button id="scrollAtmBtn" type="button">Jump to ATM</button>
         <button id="toggleGreeksBtn" type="button" style="background:#475569; border-color:#475569;">Show Theta &amp; Vega</button>
+        <button id="toggleFlowBtn" type="button" style="background:#475569; border-color:#475569;" aria-expanded="false" aria-controls="marketFlowCard">Show Market Flow</button>
         <button id="openChartBtn" type="button" class="btn-chart">📊 View Chart &amp; OI</button>
         <a class="btn-link btn-excel" href="/download.xlsx">Download Excel (.xlsx)</a>
         <a class="btn-link" href="/download.csv">Download CSV</a>
       </div>
     </header>
+
+    <!-- Multi-Index Real-Time Market Overview Bar -->
+    <section class="multi-index-bar" id="multiIndexBar" aria-label="Major Indices Overview">
+      <div class="multi-index-card" data-sym="NIFTY">
+        <div class="index-card-head">
+          <span>NIFTY 50</span>
+          <span class="index-dir-tag neutral" id="tag_NIFTY">● SCANNING</span>
+        </div>
+        <div class="index-card-body">
+          <span class="index-spot" id="spot_NIFTY">-</span>
+        </div>
+        <div class="index-meta">
+          <span>PCR: <strong id="pcr_NIFTY">-</strong></span>
+          <span id="bias_NIFTY">Market Flow</span>
+        </div>
+      </div>
+      <div class="multi-index-card" data-sym="BANKNIFTY">
+        <div class="index-card-head">
+          <span>BANKNIFTY</span>
+          <span class="index-dir-tag neutral" id="tag_BANKNIFTY">● SCANNING</span>
+        </div>
+        <div class="index-card-body">
+          <span class="index-spot" id="spot_BANKNIFTY">-</span>
+        </div>
+        <div class="index-meta">
+          <span>PCR: <strong id="pcr_BANKNIFTY">-</strong></span>
+          <span id="bias_BANKNIFTY">Market Flow</span>
+        </div>
+      </div>
+      <div class="multi-index-card" data-sym="FINNIFTY">
+        <div class="index-card-head">
+          <span>FINNIFTY</span>
+          <span class="index-dir-tag neutral" id="tag_FINNIFTY">● SCANNING</span>
+        </div>
+        <div class="index-card-body">
+          <span class="index-spot" id="spot_FINNIFTY">-</span>
+        </div>
+        <div class="index-meta">
+          <span>PCR: <strong id="pcr_FINNIFTY">-</strong></span>
+          <span id="bias_FINNIFTY">Market Flow</span>
+        </div>
+      </div>
+      <div class="multi-index-card" data-sym="SENSEX">
+        <div class="index-card-head">
+          <span>SENSEX (BSE)</span>
+          <span class="index-dir-tag neutral" id="tag_SENSEX">● SCANNING</span>
+        </div>
+        <div class="index-card-body">
+          <span class="index-spot" id="spot_SENSEX">-</span>
+        </div>
+        <div class="index-meta">
+          <span>PCR: <strong id="pcr_SENSEX">-</strong></span>
+          <span id="bias_SENSEX">Market Flow</span>
+        </div>
+      </div>
+      <div class="multi-index-card" data-sym="MIDCPNIFTY">
+        <div class="index-card-head">
+          <span>MIDCPNIFTY</span>
+          <span class="index-dir-tag neutral" id="tag_MIDCPNIFTY">● SCANNING</span>
+        </div>
+        <div class="index-card-body">
+          <span class="index-spot" id="spot_MIDCPNIFTY">-</span>
+        </div>
+        <div class="index-meta">
+          <span>PCR: <strong id="pcr_MIDCPNIFTY">-</strong></span>
+          <span id="bias_MIDCPNIFTY">Market Flow</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Institutional Market Direction & Signal Flow Panel -->
+    <section class="market-flow-card" id="marketFlowCard" aria-label="Market Trend and Signal Flow" hidden>
+      <div class="flow-header">
+        <div class="flow-title-group">
+          <span class="flow-sym-badge" id="flowSymbolText">NIFTY</span>
+          <div id="flowTrendPill" class="flow-trend-pill neutral">
+            <span id="flowTrendIcon">⚪</span>
+            <span id="flowTrendText">CALCULATING MARKET FLOW...</span>
+          </div>
+        </div>
+        <div class="flow-meter-container">
+          <div class="flow-meter-label">
+            <span>BEARISH (-5)</span>
+            <span id="flowScoreLabel">SCORE: 0.0</span>
+            <span>BULLISH (+5)</span>
+          </div>
+          <div class="flow-meter-track" title="Real-time Institutional Bull/Bear Meter">
+            <div class="flow-meter-fill"></div>
+            <div id="flowMeterPointer" class="flow-meter-pointer" style="left: 50%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Institutional Trap & Breakout Radar -->
+      <div class="flow-trap-banner normal" id="flowTrapAlert">
+        <span id="flowTrapIcon" style="font-size:1.1rem;">✨</span>
+        <div style="flex:1;">
+          <strong id="flowTrapTitle">PREDICTIVE RADAR: CALIBRATING ORDER FLOW</strong> — <span id="flowTrapMsg">Analyzing real-time option chain for seller traps and short squeezes...</span>
+        </div>
+      </div>
+
+      <div class="flow-advice-banner" id="flowAdviceBanner">
+        <strong>🎯 ACTIONABLE TRADE FLOW:</strong>
+        <span id="flowAdviceText">Analyzing live PCR, fresh OI addition, and ATM defense levels...</span>
+      </div>
+
+      <div class="flow-pillars-grid">
+        <div class="flow-pillar-card">
+          <div class="flow-pillar-title">1. Put-Call Ratio (PCR)</div>
+          <div class="flow-pillar-val" id="flowPcrVal">-</div>
+          <div class="flow-pillar-verdict neutral" id="flowPcrVerdict">Evaluating Ratio</div>
+          <div class="flow-pillar-desc" id="flowPcrDesc">Compares total Put OI to Call OI across all strikes.</div>
+        </div>
+        <div class="flow-pillar-card">
+          <div class="flow-pillar-title">2. OI Momentum Flow</div>
+          <div class="flow-pillar-val" id="flowOiMomVal">-</div>
+          <div class="flow-pillar-verdict neutral" id="flowOiMomVerdict">Evaluating Additions</div>
+          <div class="flow-pillar-desc" id="flowOiMomDesc">Fresh intraday Put additions vs Call additions.</div>
+        </div>
+        <div class="flow-pillar-card">
+          <div class="flow-pillar-title">3. ATM Defense Battle</div>
+          <div class="flow-pillar-val" id="flowAtmVal">-</div>
+          <div class="flow-pillar-verdict neutral" id="flowAtmVerdict">Spot line of defense</div>
+          <div class="flow-pillar-desc" id="flowAtmDesc">Checks if Put writers or Call writers hold the ATM strike.</div>
+        </div>
+        <div class="flow-pillar-card">
+          <div class="flow-pillar-title">4. Max Pain Pivot</div>
+          <div class="flow-pillar-val" id="flowMaxPainVal">-</div>
+          <div class="flow-pillar-verdict neutral" id="flowMaxPainVerdict">Magnetic target</div>
+          <div class="flow-pillar-desc" id="flowMaxPainDesc">Key strike where option sellers take minimal expiry loss.</div>
+        </div>
+        <div class="flow-pillar-card">
+          <div class="flow-pillar-title">5. 15-Min OI Velocity (Momentum)</div>
+          <div class="flow-pillar-val" id="flowVelocityVal">Calibrating...</div>
+          <div class="flow-pillar-verdict neutral" id="flowVelocityVerdict">Tracking Fresh Inflow</div>
+          <div class="flow-pillar-desc" id="flowVelocityDesc">Measures recent 15-min rate of change. Shows real-time institutional flow direction.</div>
+        </div>
+        <div class="flow-pillar-card">
+          <div class="flow-pillar-title">6. ATM Straddle Expected Range</div>
+          <div class="flow-pillar-val" id="flowStraddleVal">-</div>
+          <div class="flow-pillar-verdict neutral" id="flowStraddleVerdict">Solving Breakevens</div>
+          <div class="flow-pillar-desc" id="flowStraddleDesc">Statistical ±1 StdDev expiry target cone based on ATM Call + Put premiums.</div>
+        </div>
+      </div>
+
+      <!-- Straddle Breakeven Cone Visual Gauge -->
+      <div class="flow-straddle-band-container">
+        <div class="straddle-labels">
+          <span>Lower Band (Expected Low): <strong id="straddleLowText">-</strong></span>
+          <span>Current Spot: <strong id="straddleSpotText">-</strong></span>
+          <span>Upper Band (Expected High): <strong id="straddleHighText">-</strong></span>
+        </div>
+        <div class="straddle-track" title="Current Spot position relative to Statistical Expiry Breakeven Range">
+          <div class="straddle-fill"></div>
+          <div class="straddle-pointer" id="straddlePointer" style="left: 50%;"></div>
+        </div>
+        <div class="straddle-caption">
+          <span>🟢 Support Floor (Buy Reversal Zone)</span>
+          <span id="straddleSpanText">Range Span: -</span>
+          <span>🔴 Resistance Ceiling (Profit Booking Zone)</span>
+        </div>
+      </div>
+    </section>
 
     <section class="summary-bar" aria-label="Market Summary">
       <div class="stat-card">
@@ -890,9 +1446,9 @@
           </caption>
           <thead>
             <tr id="groupHeaderRow" class="group-row">
-              <th id="callsGroupTh" colspan="5">CALLS</th>
+              <th id="callsGroupTh" colspan="6">CALLS</th>
               <th>STRIKE &amp; DIFF OF OI</th>
-              <th id="putsGroupTh" colspan="5">PUTS</th>
+              <th id="putsGroupTh" colspan="6">PUTS</th>
             </tr>
             <tr id="subHeaderRow">
               <th>GAMMA</th>
@@ -900,12 +1456,14 @@
               <th>CHNG IN OI</th>
               <th>VOLUME</th>
               <th>IV</th>
+              <th>LTP</th>
               <th>
                 <div class="strike-col-header-inner">
                   <span class="strike-header-title">STRIKE</span>
                   <span class="strike-header-sub">DIFF OF OI</span>
                 </div>
               </th>
+              <th>LTP</th>
               <th>IV</th>
               <th>VOLUME</th>
               <th>CHNG IN OI</th>
@@ -927,7 +1485,9 @@
         { key: "ce_chng_oi", type: "int", side: "ce", signed: true },
         { key: "ce_vol", type: "int", side: "ce" },
         { key: "ce_iv", type: "dec", side: "ce" },
+        { key: "ce_ltp", type: "dec", side: "ce" },
         { key: "strike", type: "strike", side: "center" },
+        { key: "pe_ltp", type: "dec", side: "pe" },
         { key: "pe_iv", type: "dec", side: "pe" },
         { key: "pe_vol", type: "int", side: "pe" },
         { key: "pe_chng_oi", type: "int", side: "pe", signed: true },
@@ -943,7 +1503,9 @@
         { key: "ce_chng_oi", type: "int", side: "ce", signed: true },
         { key: "ce_vol", type: "int", side: "ce" },
         { key: "ce_iv", type: "dec", side: "ce" },
+        { key: "ce_ltp", type: "dec", side: "ce" },
         { key: "strike", type: "strike", side: "center" },
+        { key: "pe_ltp", type: "dec", side: "pe" },
         { key: "pe_iv", type: "dec", side: "pe" },
         { key: "pe_vol", type: "int", side: "pe" },
         { key: "pe_chng_oi", type: "int", side: "pe", signed: true },
@@ -969,6 +1531,17 @@
         maximumFractionDigits: 5,
       });
 
+      function formatCompact(val) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return "-";
+        const num = Number(val);
+        const abs = Math.abs(num);
+        const sign = num > 0 ? "+" : num < 0 ? "-" : "";
+        if (abs >= 10000000) return sign + (abs / 10000000).toFixed(2) + "Cr";
+        if (abs >= 100000) return sign + (abs / 100000).toFixed(1) + "L";
+        if (abs >= 1000) return sign + (abs / 1000).toFixed(1) + "k";
+        return sign + String(Math.trunc(abs));
+      }
+
       const tbody = document.getElementById("ocBody");
       const symbolSelect = document.getElementById("symbolSelect");
       const customSymbol = document.getElementById("customSymbol");
@@ -978,6 +1551,18 @@
       const rowCache = new Map();
       let hasScrolledToAtm = false;
       let latestSnapshotData = null;
+
+      const toggleFlowBtn = document.getElementById("toggleFlowBtn");
+      const marketFlowCard = document.getElementById("marketFlowCard");
+      if (toggleFlowBtn && marketFlowCard) {
+        toggleFlowBtn.addEventListener("click", () => {
+          const isOpen = marketFlowCard.hidden;
+          marketFlowCard.hidden = !isOpen;
+          toggleFlowBtn.setAttribute("aria-expanded", String(isOpen));
+          toggleFlowBtn.textContent = isOpen ? "Hide Market Flow" : "Show Market Flow";
+          toggleFlowBtn.style.background = isOpen ? "#1e293b" : "#475569";
+        });
+      }
 
       const toggleGreeksBtn = document.getElementById("toggleGreeksBtn");
       if (toggleGreeksBtn) {
@@ -992,8 +1577,8 @@
           const subHeaderRow = document.getElementById("subHeaderRow");
 
           if (showGreeksExtended) {
-            callsGroupTh.colSpan = 7;
-            putsGroupTh.colSpan = 7;
+            callsGroupTh.colSpan = 8;
+            putsGroupTh.colSpan = 8;
             subHeaderRow.innerHTML = `
               <th>VEGA</th>
               <th>THETA</th>
@@ -1002,12 +1587,14 @@
               <th>CHNG IN OI</th>
               <th>VOLUME</th>
               <th>IV</th>
+              <th>LTP</th>
               <th>
                 <div class="strike-col-header-inner">
                   <span class="strike-header-title">STRIKE</span>
                   <span class="strike-header-sub">DIFF OF OI</span>
                 </div>
               </th>
+              <th>LTP</th>
               <th>IV</th>
               <th>VOLUME</th>
               <th>CHNG IN OI</th>
@@ -1017,20 +1604,22 @@
               <th>VEGA</th>
             `;
           } else {
-            callsGroupTh.colSpan = 5;
-            putsGroupTh.colSpan = 5;
+            callsGroupTh.colSpan = 6;
+            putsGroupTh.colSpan = 6;
             subHeaderRow.innerHTML = `
               <th>GAMMA</th>
               <th>DELTA</th>
               <th>CHNG IN OI</th>
               <th>VOLUME</th>
               <th>IV</th>
+              <th>LTP</th>
               <th>
                 <div class="strike-col-header-inner">
                   <span class="strike-header-title">STRIKE</span>
                   <span class="strike-header-sub">DIFF OF OI</span>
                 </div>
               </th>
+              <th>LTP</th>
               <th>IV</th>
               <th>VOLUME</th>
               <th>CHNG IN OI</th>
@@ -1075,6 +1664,710 @@
         if (activeExpiry) expirySelect.value = activeExpiry;
       }
 
+      const MAJOR_INDICES = ["NIFTY", "BANKNIFTY", "FINNIFTY", "SENSEX", "MIDCPNIFTY"];
+      const indexFlowCache = new Map();
+      const symbolSnapHistory = new Map();
+
+      function recordSnapshotHistory(snap) {
+        if (!snap || !snap.symbol) return;
+        const sym = snap.symbol.toUpperCase();
+        if (!symbolSnapHistory.has(sym)) {
+          symbolSnapHistory.set(sym, []);
+        }
+        const hist = symbolSnapHistory.get(sym);
+        const now = Date.now();
+        // Record at most once every 20 seconds to keep clean time series
+        if (hist.length === 0 || now - hist[hist.length - 1].time >= 20000) {
+          hist.push({
+            time: now,
+            spot: snap.underlyingValue,
+            totalCeOi: snap.totalCeOi || 0,
+            totalPeOi: snap.totalPeOi || 0,
+            totalCeChngOi: snap.totalCeChngOi || 0,
+            totalPeChngOi: snap.totalPeChngOi || 0,
+            pcr: snap.pcr,
+            timestamp: snap.timestamp,
+          });
+          if (hist.length > 60) {
+            hist.shift();
+          }
+        }
+      }
+
+      function calculateOiVelocity(symbol, currentSnap) {
+        const sym = symbol ? symbol.toUpperCase() : "NIFTY";
+        const hist = symbolSnapHistory.get(sym) || [];
+        if (hist.length < 2) {
+          return {
+            hasVelocity: false,
+            deltaCe: 0,
+            deltaPe: 0,
+            netVelocity: 0,
+            timeDiffMinutes: 0,
+            verdict: "Calibrating 15m Flow...",
+            verdictClass: "neutral",
+            desc: "Collecting minute-by-minute OI velocity data.",
+          };
+        }
+
+        const now = Date.now();
+        let targetIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < hist.length - 1; i++) {
+          const age = now - hist[i].time;
+          const dist = Math.abs(age - 15 * 60 * 1000);
+          if (dist < bestDist) {
+            bestDist = dist;
+            targetIdx = i;
+          }
+        }
+        const past = hist[targetIdx];
+        const minutes = Math.max(1, Math.round((now - past.time) / 60000));
+
+        const deltaCe = Number(currentSnap.totalCeOi || 0) - Number(past.totalCeOi || 0);
+        const deltaPe = Number(currentSnap.totalPeOi || 0) - Number(past.totalPeOi || 0);
+        const netVelocity = deltaPe - deltaCe;
+
+        let verdict = "Neutral Velocity";
+        let verdictClass = "neutral";
+        let desc = "";
+
+        if (netVelocity > 60000) {
+          verdict = `Bulls Inflow: +${formatCompact(netVelocity)} (${minutes}m) 🟢`;
+          verdictClass = "bullish";
+          desc = `Fresh Put additions outpace Calls by ${formatCompact(netVelocity)} in last ${minutes}m. Strong smart money backing.`;
+        } else if (netVelocity < -60000) {
+          verdict = `Bears Inflow: ${formatCompact(netVelocity)} (${minutes}m) 🔴`;
+          verdictClass = "bearish";
+          desc = `Fresh Call additions outpace Puts by ${formatCompact(Math.abs(netVelocity))} in last ${minutes}m. High selling pressure.`;
+        } else {
+          verdict = `Balanced Pace (${minutes}m) ⚪`;
+          verdictClass = "neutral";
+          desc = `Evenly matched additions in last ${minutes}m (PE ${formatCompact(deltaPe)} vs CE ${formatCompact(deltaCe)}).`;
+        }
+
+        return {
+          hasVelocity: true,
+          deltaCe,
+          deltaPe,
+          netVelocity,
+          timeDiffMinutes: minutes,
+          verdict,
+          verdictClass,
+          desc,
+        };
+      }
+
+      function calculateStraddleBands(snap, atmRow) {
+        const spot = snap.underlyingValue !== null ? Number(snap.underlyingValue) : null;
+        if (!spot || !atmRow) {
+          return {
+            straddleCost: null,
+            expectedHigh: null,
+            expectedLow: null,
+            rangeSpan: null,
+            pctPosition: 50,
+            verdict: "ATM data pending",
+            verdictClass: "neutral",
+            desc: "Awaiting ATM options premium pricing.",
+          };
+        }
+
+        const ceLtp = Number(atmRow.ce_ltp || 0);
+        const peLtp = Number(atmRow.pe_ltp || 0);
+        const straddleCost = (ceLtp > 0 && peLtp > 0) ? (ceLtp + peLtp) : null;
+
+        if (!straddleCost) {
+          return {
+            straddleCost: null,
+            expectedHigh: null,
+            expectedLow: null,
+            rangeSpan: null,
+            pctPosition: 50,
+            verdict: "LTP Pricing Inactive",
+            verdictClass: "neutral",
+            desc: "Requires active Call & Put LTPs to solve straddle breakevens.",
+          };
+        }
+
+        const expectedHigh = Math.round(spot + straddleCost);
+        const expectedLow = Math.round(spot - straddleCost);
+        const rangeSpan = Math.round(straddleCost * 2);
+
+        const distFromLow = spot - expectedLow;
+        const pctPosition = Math.max(0, Math.min(100, (distFromLow / rangeSpan) * 100));
+
+        let verdict = "";
+        let verdictClass = "neutral";
+        let desc = "";
+
+        if (pctPosition > 75) {
+          verdict = `Near Upper Band (${pctPosition.toFixed(0)}% Range Used) ⚠️`;
+          verdictClass = "bearish";
+          desc = `Spot approaching statistical ceiling (${expectedHigh}). High odds of profit booking / pullback.`;
+        } else if (pctPosition < 25) {
+          verdict = `Near Lower Band (${pctPosition.toFixed(0)}% Range Used) 🛡️`;
+          verdictClass = "bullish";
+          desc = `Spot approaching statistical floor (${expectedLow}). High odds of mean-reversion bounce.`;
+        } else {
+          verdict = `Inside Expected Expiry Cone (${pctPosition.toFixed(0)}%) ✨`;
+          verdictClass = "neutral";
+          desc = `Spot safely inside expected expiry cone (${expectedLow} to ${expectedHigh}).`;
+        }
+
+        return {
+          straddleCost,
+          expectedHigh,
+          expectedLow,
+          rangeSpan,
+          pctPosition,
+          verdict,
+          verdictClass,
+          desc,
+        };
+      }
+
+      function detectInstitutionalTraps(snap, flow, velocity, straddle) {
+        const spot = snap.underlyingValue !== null ? Number(snap.underlyingValue) : null;
+        if (!spot || !flow) return null;
+
+        const resStrike = flow.resistanceStrike;
+        const supStrike = flow.supportStrike;
+
+        let ceUnwindingAtResistance = false;
+        let peUnwindingAtSupport = false;
+
+        for (const r of snap.rows) {
+          const s = Number(r.strike);
+          if (resStrike && Math.abs(s - resStrike) <= 100) {
+            if (Number(r.ce_chng_oi || 0) < -10000) {
+              ceUnwindingAtResistance = true;
+            }
+          }
+          if (supStrike && Math.abs(s - supStrike) <= 100) {
+            if (Number(r.pe_chng_oi || 0) < -10000) {
+              peUnwindingAtSupport = true;
+            }
+          }
+        }
+
+        // Scenario 1: Short Covering Squeeze
+        if (ceUnwindingAtResistance && (spot >= (resStrike - 30) || flow.score >= 1.0)) {
+          return {
+            type: "short-covering",
+            icon: "🔥",
+            title: "INSTITUTIONAL SQUEEZE: SHORT COVERING ROCKET ACTIVE",
+            badge: "SHORT COVERING SQUEEZE",
+            message: `Trapped Call writers at ${resStrike} are aggressively dumping positions in red (negative CE Change). Expect a fast upward short-covering spike toward higher strikes!`,
+            advice: `Hold Call trades; trailing stop recommended. Avoid shorting into this squeeze.`,
+          };
+        }
+
+        // Scenario 2: Long Unwinding Breakdown
+        if (peUnwindingAtSupport && (spot <= (supStrike + 30) || flow.score <= -1.0)) {
+          return {
+            type: "long-unwinding",
+            icon: "🔻",
+            title: "INSTITUTIONAL BREAKDOWN: LONG UNWINDING WATERFALL ACTIVE",
+            badge: "LONG UNWINDING CASCADE",
+            message: `Trapped Put writers at ${supStrike} are dumping positions to cut losses (negative PE Change). High probability of accelerating downward cascade!`,
+            advice: `Favor Put buying or protective hedging. Support has broken.`,
+          };
+        }
+
+        // Scenario 3: Potential Bull Trap
+        if (straddle?.pctPosition > 78 && velocity.deltaCe > velocity.deltaPe && velocity.deltaCe > 50000) {
+          return {
+            type: "bull-trap",
+            icon: "⚠️",
+            title: "INSTITUTIONAL WARNING: POTENTIAL BULL TRAP / CEILING WALL",
+            badge: "BULL TRAP ALERT",
+            message: `Spot is near Upper Straddle Band (${straddle.expectedHigh}) while Call writers are heavily stacking fresh resistance (+${formatCompact(velocity.deltaCe)}). The upward momentum is running into a concrete ceiling.`,
+            advice: `Do NOT chase Call buys here. Watch for sharp rejection and mean-reversion down.`,
+          };
+        }
+
+        // Scenario 4: Potential Bear Trap / Oversold Reversal
+        if (straddle?.pctPosition < 22 && (flow.pcr !== null && flow.pcr < 0.70)) {
+          return {
+            type: "bear-trap",
+            icon: "⚠️",
+            title: "INSTITUTIONAL WARNING: POTENTIAL BEAR TRAP / OVERSOLD BOUNCE",
+            badge: "BEAR TRAP ALERT",
+            message: `Spot is stretched near Lower Straddle Band (${straddle.expectedLow}) with extreme oversold PCR (${flow.pcr.toFixed(2)}). Smart money Put writers are absorbing the dip.`,
+            advice: `Avoid fresh Put buying. Look for a sharp contrarian bounce back toward VWAP / Max Pain.`,
+          };
+        }
+
+        // Default Normal Mode
+        return {
+          type: "normal",
+          icon: "✨",
+          title: "PREDICTIVE RADAR: CLEAN TREND CONTINUATION",
+          badge: "NORMAL TREND FLOW",
+          message: `No institutional seller traps or panic unwinding detected. Primary trend direction (${flow.trendDirection}) is operating under standard institutional order flow.`,
+          advice: flow.advice,
+        };
+      }
+
+      function analyzeMarketFlow(snap) {
+        if (!snap || !snap.rows || snap.rows.length === 0) return null;
+
+        recordSnapshotHistory(snap);
+
+        const spot = snap.underlyingValue !== null ? Number(snap.underlyingValue) : null;
+        const pcr = snap.pcr !== null ? Number(snap.pcr) : null;
+        const totalCeOi = Number(snap.totalCeOi || 0);
+        const totalPeOi = Number(snap.totalPeOi || 0);
+        const totalCeChngOi = Number(snap.totalCeChngOi || 0);
+        const totalPeChngOi = Number(snap.totalPeChngOi || 0);
+
+        // 1. Calculate Max Pain
+        let maxPainStrike = null;
+        let minPain = Infinity;
+        for (const candidate of snap.rows) {
+          const testStrike = Number(candidate.strike);
+          if (Number.isNaN(testStrike)) continue;
+          let pain = 0;
+          for (const r of snap.rows) {
+            const k = Number(r.strike);
+            const ceOi = Number(r.ce_oi || 0);
+            const peOi = Number(r.pe_oi || 0);
+            if (testStrike > k) pain += (testStrike - k) * ceOi;
+            else if (testStrike < k) pain += (k - testStrike) * peOi;
+          }
+          if (pain < minPain) {
+            minPain = pain;
+            maxPainStrike = testStrike;
+          }
+        }
+
+        // 2. Identify Major Resistance (Highest Call OI) & Support (Highest Put OI)
+        let maxCallOi = -1;
+        let resistanceStrike = null;
+        let maxPutOi = -1;
+        let supportStrike = null;
+
+        for (const r of snap.rows) {
+          const s = Number(r.strike);
+          const ceOi = Number(r.ce_oi || 0);
+          const peOi = Number(r.pe_oi || 0);
+          if (ceOi > maxCallOi) {
+            maxCallOi = ceOi;
+            resistanceStrike = s;
+          }
+          if (peOi > maxPutOi) {
+            maxPutOi = peOi;
+            supportStrike = s;
+          }
+        }
+
+        // 3. Find ATM strike & ATM Diff of OI
+        let atmRow = snap.rows[0];
+        let minSpotDiff = Infinity;
+        if (spot !== null) {
+          for (const r of snap.rows) {
+            const diff = Math.abs(Number(r.strike) - spot);
+            if (diff < minSpotDiff) {
+              minSpotDiff = diff;
+              atmRow = r;
+            }
+          }
+        }
+        const atmDiffOi = atmRow && atmRow.diff_oi !== null ? Number(atmRow.diff_oi) : 0;
+        const atmStrike = atmRow ? Number(atmRow.strike) : null;
+
+        // 4. Calculate 15-Min OI Velocity & ATM Straddle Expected Cone
+        const velocity = calculateOiVelocity(snap.symbol, snap);
+        const straddle = calculateStraddleBands(snap, atmRow);
+
+        // 5. Multi-Factor Scoring Engine (-5 to +5)
+        let score = 0;
+
+        // Factor 1: PCR Score
+        let pcrVerdict = "Balanced Ratio";
+        let pcrClass = "neutral";
+        let pcrDesc = "Put vs Call positions are evenly matched.";
+        if (pcr !== null) {
+          if (pcr >= 1.30) {
+            score += 2.0;
+            pcrVerdict = "Bullish Put Writing 🟢";
+            pcrClass = "bullish";
+            pcrDesc = "Heavy Put writing provides a strong support floor.";
+          } else if (pcr >= 1.10) {
+            score += 1.0;
+            pcrVerdict = "Mild Bullish Bias ↗️";
+            pcrClass = "bullish";
+            pcrDesc = "More Put open interest than Calls; supportive bias.";
+          } else if (pcr <= 0.70) {
+            score -= 2.0;
+            pcrVerdict = "Bearish Call Writing 🔴";
+            pcrClass = "bearish";
+            pcrDesc = "Aggressive Call writing capping upside resistance.";
+          } else if (pcr <= 0.85) {
+            score -= 1.0;
+            pcrVerdict = "Mild Bearish Bias ↘️";
+            pcrClass = "bearish";
+            pcrDesc = "Call writers leading; mild downward pressure.";
+          } else {
+            pcrVerdict = "Neutral / Sideways ⚪";
+            pcrClass = "neutral";
+            pcrDesc = "Balanced between 0.85 and 1.10; rangebound.";
+          }
+        }
+
+        // Factor 2: Net Fresh OI Addition
+        let oiMomVerdict = "Balanced Additions";
+        let oiMomClass = "neutral";
+        let oiMomDesc = "Fresh open interest additions are balanced.";
+        const netChngOi = totalPeChngOi - totalCeChngOi;
+        if (totalPeChngOi > totalCeChngOi && totalPeChngOi > 0) {
+          const ratio = totalCeChngOi > 0 ? totalPeChngOi / totalCeChngOi : 2.5;
+          if (ratio > 1.35) {
+            score += 1.5;
+            oiMomVerdict = "Aggressive Put Addition (UP Force) 🟢";
+            oiMomClass = "bullish";
+            oiMomDesc = `Bulls wrote ${formatCompact(netChngOi)} more Puts than Calls today.`;
+          } else {
+            score += 0.8;
+            oiMomVerdict = "Mild Put Addition Bias ↗️";
+            oiMomClass = "bullish";
+            oiMomDesc = "Fresh Put writing slightly outpaces Call additions.";
+          }
+        } else if (totalCeChngOi > totalPeChngOi && totalCeChngOi > 0) {
+          const ratio = totalPeChngOi > 0 ? totalCeChngOi / totalPeChngOi : 2.5;
+          if (ratio > 1.35) {
+            score -= 1.5;
+            oiMomVerdict = "Aggressive Call Addition (DOWN Force) 🔴";
+            oiMomClass = "bearish";
+            oiMomDesc = `Bears wrote ${formatCompact(Math.abs(netChngOi))} more Calls than Puts today.`;
+          } else {
+            score -= 0.8;
+            oiMomVerdict = "Mild Call Addition Bias ↘️";
+            oiMomClass = "bearish";
+            oiMomDesc = "Fresh Call writing slightly outpaces Put additions.";
+          }
+        }
+
+        // Factor 3: ATM Defense Line
+        let atmVerdict = "Contested ATM Strike";
+        let atmClass = "neutral";
+        let atmDesc = `Battle at strike ${atmStrike || "-"}.`;
+        if (atmDiffOi > 20000) {
+          score += 1.0;
+          atmVerdict = "Put Defense Strong at ATM 🟢";
+          atmClass = "bullish";
+          atmDesc = `Put writers hold net +${formatCompact(atmDiffOi)} lead at strike ${atmStrike}.`;
+        } else if (atmDiffOi < -20000) {
+          score -= 1.0;
+          atmVerdict = "Call Resistance Strong at ATM 🔴";
+          atmClass = "bearish";
+          atmDesc = `Call writers hold net ${formatCompact(atmDiffOi)} lead at strike ${atmStrike}.`;
+        } else {
+          atmVerdict = "Tightly Contested Line ⚪";
+          atmClass = "neutral";
+          atmDesc = `Neither side has a dominant lead at strike ${atmStrike}.`;
+        }
+
+        // Factor 4: Spot vs Max Pain Pivot
+        let maxPainVerdict = "-";
+        let maxPainClass = "neutral";
+        let maxPainDesc = "Expiry magnetic attraction level.";
+        if (spot !== null && maxPainStrike !== null) {
+          const diffFromPain = spot - maxPainStrike;
+          const pct = (diffFromPain / maxPainStrike) * 100;
+          if (pct > 0.3) {
+            score += 0.5;
+            maxPainVerdict = `Spot Above Max Pain (+${Math.round(diffFromPain)} pts) 🟢`;
+            maxPainClass = "bullish";
+            maxPainDesc = `Trading above Max Pain (${maxPainStrike}); short-term bullish drift.`;
+          } else if (pct < -0.3) {
+            score -= 0.5;
+            maxPainVerdict = `Spot Below Max Pain (${Math.round(diffFromPain)} pts) 🔴`;
+            maxPainClass = "bearish";
+            maxPainDesc = `Trading below Max Pain (${maxPainStrike}); downward gravitational pull.`;
+          } else {
+            maxPainVerdict = `Spot Pinning Max Pain (${maxPainStrike}) ⚪`;
+            maxPainClass = "neutral";
+            maxPainDesc = `Spot hovering directly at the minimum pain strike.`;
+          }
+        }
+
+        // Factor 5: OI Velocity impact
+        if (velocity.hasVelocity) {
+          if (velocity.netVelocity > 60000) score += 0.7;
+          else if (velocity.netVelocity < -60000) score -= 0.7;
+        }
+
+        // Clamp score between -5 and +5
+        score = Math.max(-5, Math.min(5, Math.round(score * 10) / 10));
+
+        let trendDirection = "SIDEWAYS";
+        let trendLabel = "SIDEWAYS / RANGEBOUND ↔️";
+        let trendIcon = "⚪";
+        let trendClass = "neutral";
+        let advice = "";
+
+        if (score >= 2.5) {
+          trendDirection = "UP";
+          trendLabel = "STRONG BULLISH — MARKET GOING UP 🚀";
+          trendIcon = "🟢";
+          trendClass = "strong-bullish";
+          advice = `High upward momentum. Favor BUYING CALLS (CE) on dips near Support (${supportStrike || "ATM"}). Upside Target: ${resistanceStrike || "Higher strikes"}. Stoploss below ${supportStrike || "Support"}.`;
+        } else if (score >= 1.0) {
+          trendDirection = "UP";
+          trendLabel = "MILD BULLISH — UPWARD BIAS ↗️";
+          trendIcon = "🟢";
+          trendClass = "bullish";
+          advice = `Upward bias supported by Put writing. Buy on intraday dips towards ${supportStrike || "ATM"}. Avoid aggressive Put buying.`;
+        } else if (score <= -2.5) {
+          trendDirection = "DOWN";
+          trendLabel = "STRONG BEARISH — MARKET GOING DOWN 🔻";
+          trendIcon = "🔴";
+          trendClass = "strong-bearish";
+          advice = `High downward pressure. Favor BUYING PUTS (PE) on rallies near Resistance (${resistanceStrike || "ATM"}). Downside Target: ${supportStrike || "Lower strikes"}. Stoploss above ${resistanceStrike || "Resistance"}.`;
+        } else if (score <= -1.0) {
+          trendDirection = "DOWN";
+          trendLabel = "MILD BEARISH — DOWNWARD BIAS ↘️";
+          trendIcon = "🔴";
+          trendClass = "bearish";
+          advice = `Bears capping upside with heavy Call additions. Sell on bounces near Resistance (${resistanceStrike || "ATM"}).`;
+        } else {
+          trendDirection = "SIDEWAYS";
+          trendLabel = "SIDEWAYS / RANGEBOUND MARKET ↔️";
+          trendIcon = "⚪";
+          trendClass = "neutral";
+          advice = `Market is choppy & rangebound between Support (${supportStrike || "-"}) and Resistance (${resistanceStrike || "-"}). Ideal for Option Sellers (Short Strangle / Iron Condor).`;
+        }
+
+        const initialFlow = {
+          score,
+          trendDirection,
+          trendLabel,
+          trendIcon,
+          trendClass,
+          advice,
+          spot,
+          pcr,
+          supportStrike,
+          resistanceStrike,
+          maxPainStrike,
+          atmStrike,
+          atmDiffOi,
+          totalPeChngOi,
+          totalCeChngOi,
+          pcrVerdict,
+          pcrClass,
+          pcrDesc,
+          oiMomVerdict,
+          oiMomClass,
+          oiMomDesc,
+          atmVerdict,
+          atmClass,
+          atmDesc,
+          maxPainVerdict,
+          maxPainClass,
+          maxPainDesc,
+          velocity,
+          straddle,
+        };
+
+        const trapAlert = detectInstitutionalTraps(snap, initialFlow, velocity, straddle);
+        initialFlow.trapAlert = trapAlert;
+        if (trapAlert && trapAlert.type !== "normal") {
+          initialFlow.advice = trapAlert.advice;
+        }
+
+        return initialFlow;
+      }
+
+      function renderMarketFlow(flow, snap) {
+        if (!flow || !snap) return;
+
+        // Symbol header
+        const flowSymbolText = document.getElementById("flowSymbolText");
+        if (flowSymbolText) flowSymbolText.textContent = `${snap.symbol} (${snap.expiry || "Nearest"})`;
+
+        // Trend Pill
+        const pill = document.getElementById("flowTrendPill");
+        const icon = document.getElementById("flowTrendIcon");
+        const text = document.getElementById("flowTrendText");
+        if (pill) {
+          pill.className = `flow-trend-pill ${flow.trendClass}`;
+          if (icon) icon.textContent = flow.trendIcon;
+          if (text) text.textContent = flow.trendLabel;
+        }
+
+        // Score Meter (Score goes from -5 to +5, mapping to 0% to 100%)
+        const scoreLabel = document.getElementById("flowScoreLabel");
+        const pointer = document.getElementById("flowMeterPointer");
+        if (scoreLabel) {
+          const sign = flow.score > 0 ? "+" : "";
+          scoreLabel.textContent = `SCORE: ${sign}${flow.score.toFixed(1)} / 5`;
+        }
+        if (pointer) {
+          const pct = Math.max(0, Math.min(100, ((flow.score + 5) / 10) * 100));
+          pointer.style.left = `calc(${pct}% - 3px)`;
+        }
+
+        // Institutional Trap & Squeeze Banner
+        const trapAlert = flow.trapAlert;
+        const trapBox = document.getElementById("flowTrapAlert");
+        const trapIcon = document.getElementById("flowTrapIcon");
+        const trapTitle = document.getElementById("flowTrapTitle");
+        const trapMsg = document.getElementById("flowTrapMsg");
+        if (trapBox && trapAlert) {
+          trapBox.className = `flow-trap-banner ${trapAlert.type}`;
+          if (trapIcon) trapIcon.textContent = trapAlert.icon || "✨";
+          if (trapTitle) trapTitle.textContent = trapAlert.title;
+          if (trapMsg) trapMsg.textContent = trapAlert.message;
+        }
+
+        // Advice Banner
+        const adviceEl = document.getElementById("flowAdviceText");
+        if (adviceEl) adviceEl.textContent = flow.advice;
+
+        // Pillar 1: PCR
+        const pcrValEl = document.getElementById("flowPcrVal");
+        const pcrVerEl = document.getElementById("flowPcrVerdict");
+        const pcrDescEl = document.getElementById("flowPcrDesc");
+        if (pcrValEl) pcrValEl.textContent = flow.pcr !== null ? flow.pcr.toFixed(2) : "-";
+        if (pcrVerEl) {
+          pcrVerEl.textContent = flow.pcrVerdict;
+          pcrVerEl.className = `flow-pillar-verdict ${flow.pcrClass}`;
+        }
+        if (pcrDescEl) pcrDescEl.textContent = flow.pcrDesc;
+
+        // Pillar 2: OI Momentum
+        const oiMomValEl = document.getElementById("flowOiMomVal");
+        const oiMomVerEl = document.getElementById("flowOiMomVerdict");
+        const oiMomDescEl = document.getElementById("flowOiMomDesc");
+        if (oiMomValEl) {
+          oiMomValEl.textContent = `PE: ${formatCompact(flow.totalPeChngOi)} | CE: ${formatCompact(flow.totalCeChngOi)}`;
+        }
+        if (oiMomVerEl) {
+          oiMomVerEl.textContent = flow.oiMomVerdict;
+          oiMomVerEl.className = `flow-pillar-verdict ${flow.oiMomClass}`;
+        }
+        if (oiMomDescEl) oiMomDescEl.textContent = flow.oiMomDesc;
+
+        // Pillar 3: ATM Defense
+        const atmValEl = document.getElementById("flowAtmVal");
+        const atmVerEl = document.getElementById("flowAtmVerdict");
+        const atmDescEl = document.getElementById("flowAtmDesc");
+        if (atmValEl) atmValEl.textContent = `ATM Strike ${flow.atmStrike || "-"} (Diff: ${formatCompact(flow.atmDiffOi)})`;
+        if (atmVerEl) {
+          atmVerEl.textContent = flow.atmVerdict;
+          atmVerEl.className = `flow-pillar-verdict ${flow.atmClass}`;
+        }
+        if (atmDescEl) atmDescEl.textContent = flow.atmDesc;
+
+        // Pillar 4: Max Pain
+        const maxPainValEl = document.getElementById("flowMaxPainVal");
+        const maxPainVerEl = document.getElementById("flowMaxPainVerdict");
+        const maxPainDescEl = document.getElementById("flowMaxPainDesc");
+        if (maxPainValEl) maxPainValEl.textContent = `${flow.maxPainStrike || "-"} (Range: ${flow.supportStrike || "-"} - ${flow.resistanceStrike || "-"})`;
+        if (maxPainVerEl) {
+          maxPainVerEl.textContent = flow.maxPainVerdict;
+          maxPainVerEl.className = `flow-pillar-verdict ${flow.maxPainClass}`;
+        }
+        if (maxPainDescEl) maxPainDescEl.textContent = flow.maxPainDesc;
+
+        // Pillar 5: 15-Min OI Velocity
+        const vel = flow.velocity;
+        const velValEl = document.getElementById("flowVelocityVal");
+        const velVerEl = document.getElementById("flowVelocityVerdict");
+        const velDescEl = document.getElementById("flowVelocityDesc");
+        if (vel && velValEl) {
+          velValEl.textContent = vel.hasVelocity ? `PE: ${formatCompact(vel.deltaPe)} | CE: ${formatCompact(vel.deltaCe)}` : "Calibrating 15m...";
+          if (velVerEl) {
+            velVerEl.textContent = vel.verdict;
+            velVerEl.className = `flow-pillar-verdict ${vel.verdictClass}`;
+          }
+          if (velDescEl) velDescEl.textContent = vel.desc;
+        }
+
+        // Pillar 6: ATM Straddle Expected Range
+        const str = flow.straddle;
+        const strValEl = document.getElementById("flowStraddleVal");
+        const strVerEl = document.getElementById("flowStraddleVerdict");
+        const strDescEl = document.getElementById("flowStraddleDesc");
+        if (str && strValEl) {
+          strValEl.textContent = str.expectedHigh ? `${str.expectedLow} - ${str.expectedHigh}` : "-";
+          if (strVerEl) {
+            strVerEl.textContent = str.verdict;
+            strVerEl.className = `flow-pillar-verdict ${str.verdictClass}`;
+          }
+          if (strDescEl) strDescEl.textContent = str.desc;
+        }
+
+        // Straddle Breakeven Visual Gauge
+        const straddleLowText = document.getElementById("straddleLowText");
+        const straddleSpotText = document.getElementById("straddleSpotText");
+        const straddleHighText = document.getElementById("straddleHighText");
+        const straddlePointer = document.getElementById("straddlePointer");
+        const straddleSpanText = document.getElementById("straddleSpanText");
+
+        if (str && str.expectedHigh && str.expectedLow) {
+          if (straddleLowText) straddleLowText.textContent = decFmt.format(str.expectedLow);
+          if (straddleSpotText) straddleSpotText.textContent = decFmt.format(flow.spot || 0);
+          if (straddleHighText) straddleHighText.textContent = decFmt.format(str.expectedHigh);
+          if (straddlePointer) straddlePointer.style.left = `calc(${str.pctPosition.toFixed(1)}% - 3px)`;
+          if (straddleSpanText) straddleSpanText.textContent = `Range Span: ±${Math.round(str.straddleCost || 0)} pts (${str.rangeSpan} pts cone)`;
+        } else {
+          if (straddleSpotText && flow.spot) straddleSpotText.textContent = decFmt.format(flow.spot);
+        }
+
+        // Update active card in Multi-Index Bar
+        updateMultiIndexCard(snap.symbol, flow);
+      }
+
+      function updateMultiIndexCard(symbol, flow) {
+        if (!symbol) return;
+        const sym = symbol.toUpperCase();
+        const card = document.querySelector(`.multi-index-card[data-sym="${sym}"]`);
+        if (!card) return;
+
+        // Active state
+        document.querySelectorAll(".multi-index-card").forEach((c) => {
+          c.classList.toggle("active", c.dataset.sym === sym);
+        });
+
+        if (flow) {
+          indexFlowCache.set(sym, flow);
+          const spotEl = document.getElementById(`spot_${sym}`);
+          const tagEl = document.getElementById(`tag_${sym}`);
+          const pcrEl = document.getElementById(`pcr_${sym}`);
+          const biasEl = document.getElementById(`bias_${sym}`);
+
+          if (spotEl && flow.spot !== null) spotEl.textContent = decFmt.format(flow.spot);
+          if (pcrEl && flow.pcr !== null) pcrEl.textContent = flow.pcr.toFixed(2);
+          if (tagEl) {
+            tagEl.className = `index-dir-tag ${flow.trendDirection === "UP" ? "up" : flow.trendDirection === "DOWN" ? "down" : "neutral"}`;
+            tagEl.textContent = flow.trendDirection === "UP" ? "▲ GOING UP" : flow.trendDirection === "DOWN" ? "▼ GOING DOWN" : "● SIDEWAYS";
+          }
+          if (biasEl) biasEl.textContent = flow.trendDirection === "UP" ? "Bullish Flow" : flow.trendDirection === "DOWN" ? "Bearish Flow" : "Rangebound";
+        }
+      }
+
+      async function pollOtherIndices() {
+        const activeSym = (latestSnapshotData?.symbol || symbolSelect.value || "NIFTY").toUpperCase();
+        for (const sym of MAJOR_INDICES) {
+          if (sym === activeSym) continue;
+          try {
+            const res = await fetch(`/api/snapshot?symbol=${sym}&strikes=5&peek=1`);
+            if (res.ok) {
+              const snap = await res.json();
+              const flow = analyzeMarketFlow(snap);
+              updateMultiIndexCard(sym, flow);
+            }
+          } catch (e) {
+            // graceful ignore on background peek failure
+          }
+          await new Promise((r) => setTimeout(r, 1200));
+        }
+      }
+
       function renderSnapshot(snap) {
         if (!snap || !snap.rows) return;
         latestSnapshotData = snap;
@@ -1104,6 +2397,10 @@
           "en-IN",
           { hour12: false }
         );
+
+        // Render institutional market flow & multi-index updates
+        const flow = analyzeMarketFlow(snap);
+        renderMarketFlow(flow, snap);
 
         if (Array.isArray(snap.expiryDates)) {
           syncExpiryDropdown(snap.expiryDates, snap.expiry);
@@ -1294,6 +2591,22 @@
       });
 
       document.getElementById("scrollAtmBtn").addEventListener("click", jumpToAtm);
+
+      // Multi-index quick switch cards
+      document.querySelectorAll(".multi-index-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const sym = card.dataset.sym;
+          if (sym && sym !== latestSnapshotData?.symbol) {
+            customSymbol.value = "";
+            symbolSelect.value = sym;
+            switchTarget(sym, "", strikesSelect.value);
+          }
+        });
+      });
+
+      // Kick off background scanner to keep all indices' Up/Down status fresh
+      setTimeout(pollOtherIndices, 2500);
+      setInterval(pollOtherIndices, 45000);
 
       /* ====================================================================
        * Draggable Floating Modal Window Controller

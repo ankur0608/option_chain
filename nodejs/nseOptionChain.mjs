@@ -195,6 +195,23 @@ async function main() {
         const reqSym = reqUrl.searchParams.get("symbol")?.trim().toUpperCase();
         const reqExp = reqUrl.searchParams.get("expiry")?.trim() || null;
         const reqStrikes = reqUrl.searchParams.get("strikes");
+        const isPeek = reqUrl.searchParams.get("peek") === "1";
+
+        if (isPeek && reqSym && reqSym !== activeSymbol) {
+          try {
+            const client = getClientForSymbol(reqSym);
+            const n = reqStrikes ? Number.parseInt(reqStrikes, 10) : 5;
+            const window = Number.isNaN(n) ? 5 : n;
+            const snap = await client.fetchSnapshot(reqSym, reqExp, window);
+            res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+            res.end(JSON.stringify(snap));
+          } catch (err) {
+            res.writeHead(502, { "Content-Type": "application/json; charset=utf-8" });
+            res.end(JSON.stringify({ error: err.message }));
+          }
+          return;
+        }
+
         if (reqSym) {
           activeSymbol = reqSym;
           activeExpiry = reqExp;
